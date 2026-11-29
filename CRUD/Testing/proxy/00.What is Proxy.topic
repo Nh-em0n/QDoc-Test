@@ -12,15 +12,16 @@ The `Proxy` object acts as a **wrapper** around another object (called the *targ
 ```javascript
 const proxy = new Proxy(target, handler);
 ```
-
+#### Details
 * **target** → The original object you want to wrap or observe.
 * **handler** → An object that defines which operations will be intercepted and how to redefine their behavior.
-</md></sn>
+* some more details on this
+* anothr ites we are looking for are not found here and there so please fix it now</md></sn>
   <config>
     <tags>#00.what is proxy</tags>
     <thumbnail></thumbnail>
     <heading></heading>
-    <udate>Sun Nov 29 2026 22:22:51 GMT+0600 (Bangladesh Standard Time)</udate>
+    <udate>Sun Nov 29 2026 22:42:31 GMT+0600 (Bangladesh Standard Time)</udate>
     <id>article-ZCSJqw2w5k</id>
     <duration></duration>
   </config>
