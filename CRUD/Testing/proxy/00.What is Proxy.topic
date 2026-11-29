@@ -20,7 +20,7 @@ const proxy = new Proxy(target, handler);
     <tags>#00.what is proxy</tags>
     <thumbnail></thumbnail>
     <heading></heading>
-    <udate>Wed Oct 14 2026 14:57:24 GMT+0600 (Bangladesh Standard Time)</udate>
+    <udate>Sun Nov 29 2026 22:21:23 GMT+0600 (Bangladesh Standard Time)</udate>
     <id>article-ZCSJqw2w5k</id>
     <duration></duration>
   </config>
@@ -144,4 +144,7 @@ revoke();                // Disable the proxy
 </md></sn><sn><md>### Conclusion
 
 The **Proxy** object in JavaScript provides a flexible mechanism to intercept and redefine fundamental operations on objects and functions. It opens up advanced use cases like validation, access control, and reactivity systems. However, proxies should be used thoughtfully since excessive use can make debugging and performance management more complex.
-</md></sn>
+
+It opens up advanced use cases like validation, access control, and reactivity systems. However, proxies should be used thoughtfully since excessive use can make debugging and performance management more complex.
+
+Another topic to read on go to [doc](https://doc.emon)</md></sn>
