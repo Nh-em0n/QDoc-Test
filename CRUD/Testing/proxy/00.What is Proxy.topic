@@ -21,11 +21,13 @@ const proxy = new Proxy(target, handler);
     <tags>#00.what is proxy</tags>
     <thumbnail></thumbnail>
     <heading></heading>
-    <udate>Mon Nov 30 2026 09:08:39 GMT+0600 (Bangladesh Standard Time)</udate>
+    <udate>Mon Nov 30 2026 09:30:22 GMT+0600 (Bangladesh Standard Time)</udate>
     <id>article-ZCSJqw2w5k</id>
     <duration></duration>
   </config>
 <sn><md>### Basic Proxy
+
+@[embed](https://www.desmos.com/calculator/lo2jo4lp72?embed)
 
 ```javascript
 const user = { name: "John", age: 25 };
