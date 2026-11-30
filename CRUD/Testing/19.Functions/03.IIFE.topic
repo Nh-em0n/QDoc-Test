@@ -1,10 +1,80 @@
 
-  <sn></sn>
+  <sn><md>## Issue
+
+This function moves the selection in a tree-like UI (probably a collapsible outline or file-tree) to the previous sibling of the currently selected element.
+
+## Line by line
+
+```js
+const selectedEl = container.$(sl)
+if (!selectedEl) return
+```
+`container.$` looks like a querySelector helper, and `sl` is presumably a selector for the "selected" class. If nothing is selected, there's nothing to move, so it bails out.
+
+```js
+let prevSibling = selectedEl.previousElementSibling
+if (!prevSibling) { select_parent(selectedEl); return }
+```
+It grabs the element directly before the selected one in the DOM. If there isn't one (the selection is the first child), it selects the parent instead, which is the natural "go up" behavior in a tree.
+
+```js
+while(!prevSibling.click){
+  prev_sibling = prevSibling.previousElementSibling
+}
+```
+This is meant to skip over siblings that aren't selectable. Here `.click` is used as a rough check for "is this a real, interactive element?" (every HTMLElement has a `click` method, so this would only skip things like SVG elements or other non-HTMLElements).
+
+```js
+prevSibling.classList.remove(_h)
+handle_new_sl(prevSibling)
+```
+`_h` is most likely a "hidden" or "collapsed" class, so removing it **reveals** the target (matching the docstring's "revealing it"). Then `handle_new_sl` presumably moves the selection class/state to this element and does whatever follow-up is needed (scrolling, focus, etc.).
+
+## Bugs
+
+**1. Typo causing an infinite loop.** Inside the `while`, it assigns to `prev_sibling` (snake_case) instead of `prevSibling` (camelCase). That creates an implicit global variable, and `prevSibling` never changes, so if the loop is ever entered it runs forever. Fix:
+
+```js
+while (prevSibling &amp;&amp; !prevSibling.click) {
+  prevSibling = prevSibling.previousElementSibling
+}
+```
+
+**2. No null check inside the loop.** Even with the typo fixed, if you walk past the first sibling, `prevSibling` becomes `null` and `null.click` throws. The `prevSibling &amp;&amp;` guard above handles that, but then you also need to handle the "ran out of siblings" case:
+
+```js
+if (!prevSibling) { select_parent(selectedEl); return }
+```
+
+## Cleaned-up version
+
+```js
+actions.select_prev = () =&gt; {
+  const selectedEl = container.$(sl)
+  if (!selectedEl) return
+
+  let prevSibling = selectedEl.previousElementSibling
+  while (prevSibling &amp;&amp; !prevSibling.click) {
+    prevSibling = prevSibling.previousElementSibling
+  }
+
+  if (!prevSibling) { select_parent(selectedEl); return }
+
+  prevSibling.classList.remove(_h)
+  handle_new_sl(prevSibling)
+}
+```
+
+This merges the two "no sibling" cases into one check, so it falls back to selecting the parent whether there was never a sibling or none of them were selectable.
+
+## Naming note
+
+The mix of `snake_case` (`select_parent`, `handle_new_sl`, `prev_sibling`) and `camelCase` (`prevSibling`, `selectedEl`) is exactly what caused the typo bug. Picking one style would prevent that class of mistake.</md></sn>
   <config>
     <tags>#03.iife</tags>
     <thumbnail></thumbnail>
     <heading></heading>
-    <udate>Mon Oct 27 2025 06:11:26 GMT+0600 (Bangladesh Standard Time)</udate>
+    <udate>Mon Nov 30 2026 23:50:06 GMT+0600 (Bangladesh Standard Time)</udate>
     <id>article-YWXFgKkV7c</id>
     <duration></duration>
   </config>
