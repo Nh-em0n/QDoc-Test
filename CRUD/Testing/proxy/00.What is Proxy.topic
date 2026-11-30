@@ -23,7 +23,7 @@ const proxy = new Proxy(target, handler);
     <tags>#00.what is proxy</tags>
     <thumbnail></thumbnail>
     <heading></heading>
-    <udate>Mon Nov 30 2026 11:48:27 GMT+0600 (Bangladesh Standard Time)</udate>
+    <udate>Mon Nov 30 2026 18:43:07 GMT+0600 (Bangladesh Standard Time)</udate>
     <id>article-ZCSJqw2w5k</id>
     <duration></duration>
   </config>
