@@ -3,7 +3,7 @@
 
 In JavaScript, a **Proxy** is a powerful object introduced in **ES6 (ECMAScript 2015)** that allows developers to intercept and customize the behavior of fundamental operations on objects. It provides a way to define custom behavior for actions like **reading**, **writing**, **deleting properties**, **function invocation**, and more.
 
-The `Proxy` object acts as a **wrapper** around another object (called the *target*), giving fine-grained control over how the target behaves when accessed or modified.
+&gt; The `Proxy` object acts as a **wrapper** around another object (called the *target*), giving fine-grained control over how the target behaves when accessed or modified.
 
 ---
 
@@ -21,7 +21,7 @@ const proxy = new Proxy(target, handler);
     <tags>#00.what is proxy</tags>
     <thumbnail></thumbnail>
     <heading></heading>
-    <udate>Sun Nov 29 2026 22:42:31 GMT+0600 (Bangladesh Standard Time)</udate>
+    <udate>Mon Nov 30 2026 09:08:39 GMT+0600 (Bangladesh Standard Time)</udate>
     <id>article-ZCSJqw2w5k</id>
     <duration></duration>
   </config>
