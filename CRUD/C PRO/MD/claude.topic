@@ -101,11 +101,13 @@ This keeps behavior correct with getters, inheritance, and `this`.
 
 **Things to keep in mind**
 
-- A proxy is not the same object as its target. `proxy === target` is `false`, and the original object stays unproxied if you access it directly.
-- Proxies add some performance overhead, so avoid them in hot code paths.
-- Some built-ins, like `Map`, `Set`, and `Date`, rely on internal slots, so calling their methods through a proxy can fail with "incompatible receiver" errors unless you bind the methods to the target.
-- Traps must respect certain invariants. For example, you can't report a non-configurable, non-writable property as having a different value.
-- Proxies can't be polyfilled in old browsers like Internet Explorer.
+::: .timeline
+1. A proxy is not the same object as its target. `proxy === target` is `false`, and the original object stays unproxied if you access it directly.
+2. Proxies add some performance overhead, so avoid them in hot code paths.
+3. Some built-ins, like `Map`, `Set`, and `Date`, rely on internal slots, so calling their methods through a proxy can fail with "incompatible receiver" errors unless you bind the methods to the target.
+4. Traps must respect certain invariants. For example, you can't report a non-configurable, non-writable property as having a different value.
+5. Proxies can't be polyfilled in old browsers like Internet Explorer.
+:::
 
 **Revocable proxies**
 
@@ -121,7 +123,7 @@ If you'd like, I can show a more advanced example, such as a reactive state syst
     <tags>#claude</tags>
     <thumbnail></thumbnail>
     <heading></heading>
-    <udate>Sun Nov 29 2026 23:02:49 GMT+0600 (Bangladesh Standard Time)</udate>
+    <udate>Tue Dec 01 2026 13:54:27 GMT+0600 (Bangladesh Standard Time)</udate>
     <id>article-d6RZIJ9jRT</id>
     <duration></duration>
   </config>
