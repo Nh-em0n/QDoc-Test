@@ -1,10 +1,66 @@
 
-  <sn></sn>
+  <sn><md># Pornography in South Asia: What the Numbers Show for India, Bangladesh, and Pakistan
+
+Pornography is a sensitive subject in South Asia, and reliable statistics are scarce. All three countries restrict it to some degree, researchers rarely get honest self-reports, and much of the public data comes from a single source: the traffic reports of commercial adult websites. Treat every figure below as an estimate rather than a precise measurement.
+
+---
+
+## India
+
+**Traffic rankings.** India was a major source of traffic for the biggest adult site, Pornhub. It was the site's third-largest contributor in 2015, behind only the US and the UK. By 2016, Canada had overtaken India, which fell to fourth. In 2018, India was back at third place.
+
+**The effect of blocking.** In late 2018, the government ordered more than 800 sites blocked. India dropped to 15th place in 2019, and Pornhub's own report attributed the fall to that ban. This says little about how much porn Indians watched overall, since it measures one platform's traffic, and VPNs and alternative sites are widely available.
+
+**Who is watching.** India's audience skews very young. In 2015, half of the site's Indian traffic came from viewers aged 18 to 24. The 2018 report put millennials at 85% of India's traffic. About a quarter of Indian users were women in the 2015 data, slightly above the 23% global average.
+
+**Mobile dominance.** Pornhub's 2019 report claimed 89% of Indian users watched on mobile devices, against 77% worldwide. That matches India's cheap-data, smartphone-first internet.
+
+---
+
+## Bangladesh
+
+Bangladesh has no equivalent of the Pornhub country rankings in public view, so most of what we know comes from small academic studies, mostly of students.
+
+**Prevalence.** A survey of 313 Jahangirnagar University students found that 72% had consumed pornography at least once in their lives, and roughly half of those were occasional users. The same study found that 67% first encountered pornography in high school, with peer influence the most commonly cited reason (34.5%). A different study of private university students found a much lower figure of 41.8%, which shows how much results vary with sampling and question wording.
+
+**Gender gap.** Male students were about 12 times as likely as female students to report consumption. Under-reporting by women, in a culture where discussing sexuality is taboo, probably inflates this gap.
+
+**Protective factors.** A nationwide student survey during the COVID-19 pandemic found that religiosity and disapproving attitudes toward pornography reduced exposure.
+
+**Problematic use.** A study of 601 adolescents (average age about 17) found that over a third struggled to control their use or resist urges, with links to loneliness and anxiety. The link is correlational, so it cannot show that porn causes distress rather than the reverse.
+
+**Law and enforcement.** The 2012 Pornography Control Act carries prison terms of up to 10 years and fines of up to half a million taka. Enforcement relies on blocking. Authorities blocked 560 sites in 2016 and almost 20,000 in a 2019 crackdown. A Daily Star report quoted an official who said new sites launch every day and users get around blocks with VPNs.
+
+---
+
+## Pakistan
+
+**The "top searcher" claim.** For over a decade, headlines have said Pakistan leads the world in searches for sexual content. The claim traces back to Google Trends. Google disputed its accuracy at the time, saying the sample size was too small for the results to be statistically sound. A Dawn analysis pointed out that Google Trends data is normalized and relative, not absolute. A country can rank first on a handful of terms without consuming the most in absolute terms.
+
+**Official figures.** The Pakistan Telecommunication Authority (PTA) has published the most concrete numbers:
+
+- In late 2024, it reported over 20 million daily attempts to access blocked immoral websites, with users bypassing restrictions through VPNs, and more than 800,000 porn sites blocked.
+- In December 2025, the PTA chairman said around 1.3 million sites had been blocked, and that Pakistan still ranks first in searches but no longer leads in actual consumption.
+
+These are regulator statements and have not been independently verified. The blocking count also reflects how aggressively URLs are listed, which is a different thing from how much content people actually view.
+
+**Legal background.** Pakistan began blocking pornographic sites in November 2011, starting with about 1,000 of the most visited.
+
+---
+
+## Common Patterns and Limits
+
+1. **Blocking changes visible traffic more than behavior.** All three countries have blocked tens of thousands to over a million URLs, and officials in Bangladesh and Pakistan both acknowledge VPN circumvention.
+2. **Young men and mobile phones dominate the data.** Where age is measured, viewers are mostly under 35, and phones are the main access point.
+3. **The data is weak.** Platform traffic reports exclude other sites, VPN users distort geolocation, and the academic studies use small, non-representative student samples. Most of the Pornhub data is also 7 to 11 years old.
+4. **Surveys likely understate consumption**, especially among women, because of stigma and legal risk.
+
+If you plan to publish this, check the original sources, since newer reports may exist. I can also put the article in a file, such as a Word document.</md></sn>
   <config>
     <tags>#markdown</tags>
     <thumbnail></thumbnail>
     <heading></heading>
-    <udate>Tue Dec 01 2026 23:11:25 GMT+0600 (Bangladesh Standard Time)</udate>
+    <udate>Tue Dec 01 2026 23:12:52 GMT+0600 (Bangladesh Standard Time)</udate>
     <id>article-WaP0YA4D8d</id>
     <duration></duration>
   </config>
