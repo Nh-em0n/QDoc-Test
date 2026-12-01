@@ -1,0 +1,35 @@
+
+  <sn><md>### Factors Influencing the Dose–Response Relationship
+
+Several factors can affect the **shape, magnitude, and variability** of a dose–response relationship.
+
+- chemical properties of the substances
+- routes of exposure
+- duration and frequency of exposure
+- metabolic activiation and biotranformation
+- individual susceptibility and variability
+
+![img](https://raw.githubusercontent.com/Nh-emon/QDoc/main/SES3/media/toxicology/factor_affecting_dose_response_relationship.jpeg)
+
+1. **Chemical Properties of the Substance**  
+   Physicochemical properties—such as `molecular size, polarity, solubility, stability, and bioavailability`—can influence a substance’s `absorption, distribution, metabolism, and elimination`. These properties may therefore affect the dose–response relationship.
+
+2. **Route of Exposure**  
+   The route determines how a substance enters the body and can influence where it is `absorbed, distributed, and metabolized`. `Parenteral administration, skin contact, inhalation, and oral ingestion` may produce different dose–response `patterns and systemic effects`.
+
+3. **Duration and Frequency of Exposure**  
+   Exposure duration and frequency affect cumulative dose, the timing of exposure, and the possibility of `adaptive or compensatory responses`. Intermittent or `short-term exposure` may produce different effects from `continuous or long-term exposure`.
+
+4. **Metabolic Activation and Biotransformation**  
+   Phase I and Phase II enzymes can activate a substance or detoxify it, changing its `toxicity and bioavailability`. The dose–response relationship may also change when metabolites have different `pharmacokinetic or pharmacodynamic properties` from the original substance.
+
+5. **Individual Susceptibility and Variability**  
+   Sensitivity can vary according to `heredity, age, sex, nutritional state, health status, and environmental factors`. Previous exposure, pre-existing conditions, and genetic polymorphisms may also make some people more sensitive or more resistant to a substance.</md></sn>
+  <config>
+    <tags>#03.factors</tags>
+    <thumbnail></thumbnail>
+    <heading></heading>
+    <udate>Tue Nov 10 2026 09:32:38 GMT+0600 (Bangladesh Standard Time)</udate>
+    <id>article-6TisfudfIe</id>
+    <duration></duration>
+  </config>
