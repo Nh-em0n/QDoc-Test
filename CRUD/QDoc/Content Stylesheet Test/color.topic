@@ -1,10 +1,21 @@
 
-  <sn></sn>
+  <sn><md>User interface [blue]{.fg-blue}, usually shortened to UI, is the practice of shaping the visual and interactive layer through which people communicate with software, devices, and digital services. Every [indigo]{.fg-indigo} you tap, every menu you scroll, every colour that signals success or warning, and every animation that confirms an action belongs to the interface. It is the point where human intention meets machine capability, and its quality often decides whether a product feels effortless or [purple]{.fg-purple}. While engineers build what a system can do, UI designers decide how that capability is presented, discovered, and understood.
+
+At its core, a good interface is one that people barely notice. When someone books a flight, sends a message, or pays a bill without stopping to think about where to click, the [pink]{.fg-pink} has done its job. This invisibility is not accidental. It comes from careful decisions about hierarchy, spacing, language, and feedback, all aimed at reducing the mental effort a [green]{.fg-green} must spend to reach their goal. The best interfaces anticipate questions before they are asked and place answers [teal]{.fg-teal} where the eye already expects to find them.
+
+Visual hierarchy is one of the most [cyan]{.fg-cyan} tools in this process. By varying size, weight, colour, and position, designers guide attention toward what matters most and away from what can wait. A large headline tells you where to begin reading, a bold button invites a primary action, and a muted caption stays in the [sky]{.fg-sky} until needed. Without hierarchy, every element competes equally, and the person using the product is left to sort through noise. With it, even a dense screen can feel calm and [orange]{.fg-orange}.
+
+Typography plays a quiet but powerful role in that hierarchy. The typeface, size, line height, and contrast of text determine how comfortably people can read and how credible a product feels. Overly small or low-contrast text strains the eyes and excludes people with visual impairments, while well-chosen type makes content feel organised and [yellow]{.fg-yellow}. Many designers settle on a limited type scale, a small set of sizes used consistently, because repetition builds familiarity and familiarity builds speed.
+
+Colour carries both emotional and functional weight. Blue often suggests reliability, green suggests success or permission, and red signals danger or error. These [maroon]{.fg-maroon} are shaped by culture and context, so designers must use them thoughtfully rather than automatically. Colour should never be the only way meaning is conveyed, since a notable portion of people experience some form of colour vision deficiency. Pairing colour with icons, labels, or patterns ensures that information remains clear to everyone, and strong contrast ratios keep text legible in bright sunlight and dim rooms alike.
+
+Consistency is what [white]{.fg-white} a collection of screens into a coherent product. When buttons look and behave the same way throughout an application, people learn the rules once and apply them everywhere. This is why many teams build design systems, shared libraries of components, patterns, and guidelines that keep large products aligned across dozens of designers and developers. A design system saves time, reduces errors, and protects the identity of a brand, but its deeper value is [black]{.fg-black}. People feel more confident in an interface that behaves predictably.
+</md></sn>
   <config>
     <tags>#color</tags>
     <thumbnail></thumbnail>
     <heading></heading>
-    <udate>Tue Dec 01 2026 16:01:06 GMT+0600 (Bangladesh Standard Time)</udate>
+    <udate>Tue Dec 01 2026 16:11:55 GMT+0600 (Bangladesh Standard Time)</udate>
     <id>article-lN9bsX1C8D</id>
     <duration></duration>
   </config>
