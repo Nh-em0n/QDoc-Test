@@ -48,7 +48,7 @@ These are regulator statements and have not been independently verified. The blo
 
 ---
 
-## Common Patterns and Limits
+### Common Patterns and Limits
 
 1. **Blocking changes visible traffic more than behavior.** All three countries have blocked tens of thousands to over a million URLs, and officials in Bangladesh and Pakistan both acknowledge VPN circumvention.
 2. **Young men and mobile phones dominate the data.** Where age is measured, viewers are mostly under 35, and phones are the main access point.
@@ -60,7 +60,7 @@ If you plan to publish this, check the original sources, since newer reports may
     <tags>#markdown</tags>
     <thumbnail></thumbnail>
     <heading></heading>
-    <udate>Tue Dec 01 2026 23:12:52 GMT+0600 (Bangladesh Standard Time)</udate>
+    <udate>Wed Dec 02 2026 18:36:06 GMT+0600 (Bangladesh Standard Time)</udate>
     <id>article-WaP0YA4D8d</id>
     <duration></duration>
   </config>
