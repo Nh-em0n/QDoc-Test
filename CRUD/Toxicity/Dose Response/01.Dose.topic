@@ -10,12 +10,13 @@ The science of toxicology is based on the principle that there is a ++relationsh
 toxicology = dose + response relationship
 quote
 ```
-</md></sn>
+
+[type of dose](#type-of-dose)</md></sn>
   <config>
     <tags>#01.dose</tags>
     <thumbnail></thumbnail>
     <heading></heading>
-    <udate>Thu Dec 03 2026 09:02:41 GMT+0600 (Bangladesh Standard Time)</udate>
+    <udate>Thu Dec 03 2026 18:33:45 GMT+0600 (Bangladesh Standard Time)</udate>
     <id>article-uhtgY17A5k</id>
     <duration></duration>
   </config>
@@ -55,7 +56,7 @@ A basic idea in toxicology and pharmacology, the dose-response connection denote
 - So an LD50 (oral, rat) of **5 mg/kg** means that 5 milligrams per kilogram of body weight `caused death in half the tested rat population`.
 
 ![img](https://raw.githubusercontent.com/Nh-emon/QDoc/main/SES3/media/toxicology/ld50_diagram.png)
-</md></sn><sn><md>### Types of Dose
+</md></sn><sn><md>### Types of Dose {#type-of-dose}
 
 It's important to distinguish between different types of dose:
 
