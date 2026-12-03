@@ -52,17 +52,19 @@ These are regulator statements and have not been independently verified. The blo
 
 ### Common Patterns and Limits
 
+::: .timeline
 1. **Blocking changes visible traffic more than behavior.** All three countries have blocked tens of thousands to over a million URLs, and officials in Bangladesh and Pakistan both acknowledge VPN circumvention.
 2. **Young men and mobile phones dominate the data.** Where age is measured, viewers are mostly under 35, and phones are the main access point.
 3. **The data is weak.** Platform traffic reports exclude other sites, VPN users distort geolocation, and the academic studies use small, non-representative student samples. Most of the Pornhub data is also 7 to 11 years old.
 4. **Surveys likely understate consumption**, especially among women, because of stigma and legal risk.
+:::
 
 If you plan to publish this, check the original sources, since newer reports may exist. I can also put the article in a file, such as a Word document.</md></sn>
   <config>
     <tags>#markdown</tags>
     <thumbnail></thumbnail>
     <heading></heading>
-    <udate>Thu Dec 03 2026 00:01:33 GMT+0600 (Bangladesh Standard Time)</udate>
+    <udate>Thu Dec 03 2026 08:47:38 GMT+0600 (Bangladesh Standard Time)</udate>
     <id>article-WaP0YA4D8d</id>
     <duration></duration>
   </config>
