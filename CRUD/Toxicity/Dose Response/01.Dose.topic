@@ -15,7 +15,7 @@ quote
     <tags>#01.dose</tags>
     <thumbnail></thumbnail>
     <heading></heading>
-    <udate>Tue Dec 01 2026 12:44:06 GMT+0600 (Bangladesh Standard Time)</udate>
+    <udate>Thu Dec 03 2026 09:02:41 GMT+0600 (Bangladesh Standard Time)</udate>
     <id>article-uhtgY17A5k</id>
     <duration></duration>
   </config>
@@ -39,7 +39,7 @@ expressed relative to body weight mg/kg
 
 1. There is always a ++dose below++ which `no response occurs` or can be measured.
 2. Once a ++maximum response++ is reached, any `further increases` in the dose will not result in any increased effects.
-</md></sn><sn><md>### Dose-Response Connection
+</md></sn><sn class="bar_orange"><md>### Dose-Response Connection
 A basic idea in toxicology and pharmacology, the dose-response connection denotes the ++quantitative link++ between an `organism's biological response and the dose of a drug` that is supplied or encountered.Knowing the dose-response connection is crucial for 
 
 ---
