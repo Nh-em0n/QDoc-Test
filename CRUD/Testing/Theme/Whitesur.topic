@@ -33,7 +33,8 @@
   ./install.sh -t all -s nord -a all -n MacOs --shell -b blank
   ```  
   See all the options in the doc.I install all the theme with nord scheme label as Macos and setting shell bg to blank.
-  &gt; **Note :** Must include `-l` for gtk version &gt;= 4.0
+  &gt; **Note :**{.fg-red} 
+  &gt; Must include `-l` for gtk version &gt;= 4.0
 - Go to tweaks and change your desire theme for both sell and legacy application.
 - Uninstalling
   - `./install.sh -r`
@@ -43,7 +44,7 @@
     <tags>#whitesur</tags>
     <thumbnail></thumbnail>
     <heading></heading>
-    <udate>Mon Nov 30 2026 12:29:52 GMT+0600 (Bangladesh Standard Time)</udate>
+    <udate>Fri Dec 11 2026 11:19:35 GMT+0600 (Bangladesh Standard Time)</udate>
     <id>article-23KhKiHihr</id>
     <duration></duration>
   </config>
