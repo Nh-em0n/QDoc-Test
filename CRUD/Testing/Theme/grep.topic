@@ -1,10 +1,344 @@
 
-  <sn></sn>
+  <sn><md># Lecture: `grep` in Bash
+
+---
+
+## What grep is
+
+`grep` stands for **g**lobal **r**egular **e**xpression **p**rint. It searches text (files or piped input) line by line and prints the lines that match a pattern. It's one of the most-used tools in Unix/Linux.
+
+Basic syntax:
+
+```bash
+grep [options] pattern [file...]
+```
+
+Example:
+
+```bash
+grep "error" server.log
+```
+
+This prints every line in `server.log` containing the text `error`.
+
+---
+
+## Where grep gets its input
+
+**From files:**
+```bash
+grep "hello" file.txt
+grep "hello" file1.txt file2.txt     # multiple files
+grep "hello" *.txt                   # wildcard
+```
+
+**From a pipe (very common):**
+```bash
+ps aux | grep nginx
+cat access.log | grep 404
+dmesg | grep -i usb
+```
+
+**From standard input directly:** run `grep "x"` with no file and type lines; press Ctrl+D to end.
+
+---
+
+## Essential options
+
+| Option | Meaning |
+|---|---|
+| `-i` | Ignore case |
+| `-v` | Invert match (show lines that do NOT match) |
+| `-n` | Show line numbers |
+| `-c` | Count matching lines (not the matches themselves) |
+| `-l` | List only filenames that contain a match |
+| `-L` | List filenames that do NOT contain a match |
+| `-r` / `-R` | Recursive search through directories |
+| `-w` | Match whole words only |
+| `-x` | Match the entire line only |
+| `-o` | Print only the matched part, not the whole line |
+| `-H` / `-h` | Always show / hide filename prefix |
+| `-q` | Quiet: no output, just exit status |
+| `-s` | Suppress file error messages |
+| `--color=auto` | Highlight matches |
+
+Examples:
+
+```bash
+grep -i "linux" notes.txt          # Linux, LINUX, linux
+grep -v "^#" config.conf           # skip comment lines
+grep -n "TODO" script.sh           # 12:# TODO fix this
+grep -c "error" app.log            # 37
+grep -rl "password" /etc           # files containing "password"
+grep -w "cat" pets.txt             # matches "cat" but not "concatenate"
+grep -o "[0-9]\+" data.txt         # print only the numbers
+```
+
+---
+
+## Context options
+
+Show surrounding lines around a match:
+
+```bash
+grep -A 3 "error" log.txt    # 3 lines After
+grep -B 2 "error" log.txt    # 2 lines Before
+grep -C 2 "error" log.txt    # 2 lines of Context (both sides)
+```
+
+Very useful for reading logs and stack traces.
+
+---
+
+## Regular expressions (the real power)
+
+grep supports three pattern flavors:
+
+- **BRE** (Basic Regular Expressions): the default
+- **ERE** (Extended): use `grep -E` (or `egrep`)
+- **PCRE** (Perl-compatible): use `grep -P` (GNU grep)
+- **Fixed strings**: use `grep -F` (no regex, literal text, fastest)
+
+### Core metacharacters
+
+| Pattern | Meaning |
+|---|---|
+| `.` | Any single character |
+| `^` | Start of line |
+| `$` | End of line |
+| `*` | Zero or more of the previous item |
+| `[abc]` | Any one of a, b, or c |
+| `[a-z]` | Any lowercase letter |
+| `[^abc]` | Any character NOT a, b, or c |
+| `\` | Escape a special character |
+
+```bash
+grep "^Error" log.txt        # lines starting with Error
+grep "done$" log.txt         # lines ending with done
+grep "h.llo" file.txt        # hello, hallo, h9llo
+grep "colou*r" file.txt      # color, colour, colouur
+grep "[0-9]" file.txt        # lines containing a digit
+grep "^$" file.txt           # empty lines
+```
+
+### Extended regex (`-E`)
+
+In ERE you don't need backslashes for these:
+
+| Pattern | Meaning |
+|---|---|
+| `+` | One or more |
+| `?` | Zero or one |
+| `\|` | OR (alternation) |
+| `()` | Grouping |
+| `{n}`, `{n,m}` | Exactly n / between n and m repetitions |
+
+```bash
+grep -E "cat|dog" pets.txt                    # cat OR dog
+grep -E "^[0-9]{3}-[0-9]{4}$" phones.txt      # 555-1234
+grep -E "(ab)+" file.txt                      # ab, abab, ababab
+grep -E "colou?r" file.txt                    # color or colour
+```
+
+In BRE, you'd write `\+`, `\?`, `\|`, `\(\)` with backslashes instead.
+
+### POSIX character classes
+
+Used inside brackets:
+
+```bash
+grep "[[:digit:]]" file      # digits
+grep "[[:alpha:]]" file      # letters
+grep "[[:space:]]" file      # whitespace
+grep "[[:upper:]]" file      # uppercase
+grep "[[:punct:]]" file      # punctuation
+```
+
+### Word boundaries and backreferences
+
+```bash
+grep "\bcat\b" file          # whole word "cat" (GNU)
+grep -E "(.)\1" file         # any doubled character (aa, 11, ll)
+```
+
+### PCRE (`-P`) extras
+
+```bash
+grep -P "\d+" file                   # \d for digits
+grep -oP "(?&lt;=user=)\w+" file        # lookbehind: extract text after "user="
+grep -P "foo(?!bar)" file            # foo not followed by bar
+```
+
+---
+
+## Searching directories recursively
+
+```bash
+grep -r "main" .                          # search current directory tree
+grep -rn "TODO" src/                      # with line numbers
+grep -r --include="*.py" "import os" .    # only .py files
+grep -r --exclude="*.log" "error" .       # skip .log files
+grep -r --exclude-dir=".git" "key" .      # skip a directory
+```
+
+---
+
+## Quoting: an important habit
+
+Always quote your patterns. The shell can otherwise interpret special characters before grep sees them.
+
+```bash
+grep "hello world" file      # correct: one pattern
+grep hello world file        # wrong: "world" is treated as a filename
+```
+
+- **Single quotes** `'...'`: shell does nothing to the contents (safest for regex).
+- **Double quotes** `"..."`: variables like `$name` are expanded.
+
+```bash
+name="admin"
+grep "$name" users.txt       # searches for admin
+grep '$name' users.txt       # searches for literal $name
+```
+
+For patterns starting with `-`, use `--` or `-e`:
+
+```bash
+grep -e "-v" file
+grep -- "-v" file
+```
+
+---
+
+## Multiple patterns
+
+```bash
+grep -e "error" -e "warning" log.txt      # either pattern
+grep -E "error|warning" log.txt           # same, with ERE
+grep -f patterns.txt data.txt             # read patterns from a file
+```
+
+**AND logic** (both words on a line) is done by chaining:
+
+```bash
+grep "error" log.txt | grep "database"
+```
+
+---
+
+## Exit status (useful in scripts)
+
+| Code | Meaning |
+|---|---|
+| `0` | At least one match found |
+| `1` | No match found |
+| `2` | An error occurred |
+
+```bash
+if grep -q "root" /etc/passwd; then
+    echo "Found root"
+else
+    echo "Not found"
+fi
+```
+
+`-q` makes grep silent and exit early on the first match, which is ideal for conditions.
+
+---
+
+## Combining grep with other commands
+
+```bash
+# Count running nginx processes (excluding the grep itself)
+ps aux | grep nginx | grep -v grep
+
+# Trick to avoid matching grep itself
+ps aux | grep "[n]ginx"
+
+# Top 5 IPs hitting a server
+grep "GET" access.log | awk '{print $1}' | sort | uniq -c | sort -rn | head -5
+
+# Find files by content, then act on them
+grep -rl "oldname" . | xargs sed -i 's/oldname/newname/g'
+
+# Search command history
+history | grep ssh
+
+# Filter live logs
+tail -f app.log | grep --line-buffered "ERROR"
+```
+
+---
+
+## Common pitfalls
+
+1. **Forgetting quotes**: the shell expands `*` and other characters first.
+2. **Mixing BRE and ERE**: `+` and `|` are literal in BRE unless escaped; use `-E`.
+3. **Binary files**: grep prints "Binary file matches." Use `-a` to treat as text, or `-I` to skip binaries.
+4. **Case sensitivity**: grep is case-sensitive by default; add `-i`.
+5. **Special characters as literals**: use `-F` or escape them. To find `a.b` literally: `grep -F "a.b"`, not `grep "a.b"`.
+6. **Pipe buffering**: when piping grep into another command from a live stream, use `--line-buffered`.
+
+---
+
+## Related tools
+
+- **egrep** = `grep -E`, **fgrep** = `grep -F` (deprecated aliases)
+- **zgrep**: grep inside gzip-compressed files
+- **ripgrep (`rg`)**: faster modern alternative, respects `.gitignore`
+- **ag** (The Silver Searcher), **ack**: code-search alternatives
+- **sed / awk**: when you need to *transform* text, not just find it
+
+---
+
+## Quick cheat sheet
+
+```bash
+grep "text" file             # basic search
+grep -i "text" file          # case-insensitive
+grep -v "text" file          # invert
+grep -n "text" file          # line numbers
+grep -c "text" file          # count
+grep -r "text" dir/          # recursive
+grep -w "word" file          # whole word
+grep -o "pattern" file       # only matching part
+grep -E "a|b" file           # extended regex
+grep -P "\d+" file           # Perl regex
+grep -A2 -B2 "text" file     # context
+grep -l "text" *             # filenames only
+grep -q "text" file          # silent (for scripts)
+```
+
+---
+
+## Practice exercises
+
+1. Show all lines in `/etc/passwd` that end in `/bin/bash`.
+   → `grep "/bin/bash$" /etc/passwd`
+2. Count lines that are not comments or blank in a config file.
+   → `grep -vc -E "^(#|$)" config.conf`
+3. Extract all email-like strings from a file.
+   → `grep -oE "[[:alnum:]._-]+@[[:alnum:].-]+\.[a-z]{2,}" file.txt`
+4. Find all Python files containing the word `TODO`.
+   → `grep -rn --include="*.py" "TODO" .`
+5. Show lines with exactly three digits in a row.
+   → `grep -E "(^|[^0-9])[0-9]{3}([^0-9]|$)" file`
+
+---
+:::.bar_maron .ps-3
+## Summary
+
+`grep` = **filter lines by pattern**. Master these three layers and you've mastered it:
+
+1. **Options** (`-i -v -n -c -r -l -o -w`)
+2. **Regex** (anchors, classes, quantifiers, groups, `-E`/`-P`)
+3. **Pipelines and scripting** (exit codes, `-q`, combining with `sort`, `awk`, `xargs`)
+:::</md></sn>
   <config>
     <tags>#grep</tags>
     <thumbnail></thumbnail>
     <heading></heading>
-    <udate>Fri Dec 11 2026 10:32:53 GMT+0600 (Bangladesh Standard Time)</udate>
+    <udate>Fri Dec 11 2026 10:51:28 GMT+0600 (Bangladesh Standard Time)</udate>
     <id>article-wiInc9bluh</id>
     <duration></duration>
   </config>
