@@ -1,10 +1,93 @@
 
-  <sn></sn>
+  <sn><md># Filtering in rclone
+
+Filters control **which files rclone acts on** during `copy`, `sync`, `move`, `ls`, `delete` and most other commands.
+
+## Basic flags
+
+```bash
+rclone copy src: dst: --include "*.jpg"        # only JPG files
+rclone copy src: dst: --exclude "*.tmp"        # everything except .tmp
+rclone copy src: dst: --filter "- *.tmp"       # "-" excludes, "+" includes
+```
+
+## Pattern syntax
+
+| Pattern | Matches |
+|---|---|
+| `*` | any characters except `/` |
+| `**` | any characters, including `/` |
+| `?` | a single character except `/` |
+| `[a-z]` | one character in a range |
+| `{jpg,png}` | any of the alternatives |
+| `{{regex}}` | a regular expression |
+
+A leading `/` anchors the pattern to the **root of the source or destination path**, not your filesystem root:
+
+- `*.log` matches log files at any depth.
+- `/*.log` matches log files only at the top level.
+- `node_modules/**` skips the contents of any `node_modules` folder.
+- `/backup/**` skips only the top-level `backup` folder.
+
+## Rule order: first match wins
+
+For each file, rclone checks the rules from top to bottom and stops at the first match. A file that matches nothing is included.
+
+```bash
+rclone sync ~/project remote:project \
+  --filter "- node_modules/**" \
+  --filter "+ *.js" \
+  --filter "+ *.json" \
+  --filter "- *"
+```
+
+This copies `.js` and `.json` files, skipping anything inside `node_modules`.
+
+Avoid mixing `--include` and `--exclude` in one command, because the resulting order is hard to predict. Use `--filter` instead. Note that `--include` automatically excludes everything else.
+
+## Filter files
+
+For longer rule sets, put them in a file such as `filters.txt`:
+
+```
+# Junk files
+- .DS_Store
+- Thumbs.db
+- *.tmp
+
+# Keep documents
++ *.{pdf,docx,xlsx}
+
+# Exclude everything else
+- *
+```
+
+```bash
+rclone copy ~/Documents remote:docs --filter-from filters.txt
+```
+
+## Other filters
+
+| Flag | Effect |
+|---|---|
+| `--min-size 100k` / `--max-size 1G` | filter by size |
+| `--max-age 7d` | only files modified in the last 7 days |
+| `--min-age 30d` | only files older than 30 days |
+| `--files-from list.txt` | only the listed paths (don't combine with include/exclude rules) |
+| `--exclude-if-present .nobackup` | skip folders containing that file |
+| `--ignore-case` | case-insensitive matching |
+
+## Safety tips
+
+- **Test first** with `--dry-run`, or list what matches: `rclone ls src: --filter-from filters.txt`.
+- **With `sync`**, excluded files already on the destination are left alone. Adding `--delete-excluded` removes them, so use it carefully.
+- **Quote your patterns** so your shell doesn't expand `*` before rclone sees it.
+- **Debug rules** with `--dump filters` or `-vv`.</md></sn>
   <config>
     <tags>#filtering</tags>
     <thumbnail></thumbnail>
     <heading></heading>
-    <udate>Wed Dec 16 2026 20:31:19 GMT+0600 (Bangladesh Standard Time)</udate>
+    <udate>Wed Dec 16 2026 20:31:31 GMT+0600 (Bangladesh Standard Time)</udate>
     <id>article-BPKOegJJ5J</id>
     <duration></duration>
   </config>
