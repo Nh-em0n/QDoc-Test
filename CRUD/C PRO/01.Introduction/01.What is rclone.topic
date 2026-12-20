@@ -21,7 +21,7 @@ Official Ubuntu, Debian, Fedora, Gentoo, Arch, Brew, Chocolatey, and other *pack
     <tags>#01.what is rclone</tags>
     <thumbnail></thumbnail>
     <heading></heading>
-    <udate>Wed Nov 11 2026 11:19:43 GMT+0600 (Bangladesh Standard Time)</udate>
+    <udate>Sun Dec 20 2026 18:58:55 GMT+0600 (Bangladesh Standard Time)</udate>
     <id>article-nfbGUnmscA</id>
     <duration></duration>
   </config>
@@ -96,4 +96,4 @@ In May 2020, reports stated rclone had been used by hackers to exploit Diebold N
 In January 2021, the FBI warned in Private Industry Notification 20210106–001 of extortion activity using Egregor ransomware and rclone. Organisations worldwide were threatened with the public release of exfiltrated data. In some cases, rclone was disguised under the executable name `svchost`. Reported victims included bookseller Barnes &amp; Noble, US retailer Kmart, video game developer Ubisoft, and the Vancouver metro system.
 
 In April 2021, a cybersecurity investigation into the SonicWall VPN zero-day vulnerability (SNWLID-2021-0001) by FireEye's Mandiant team established that attackers (UNC2447) used rclone for reconnaissance and exfiltration of victims' files. Cybersecurity and Infrastructure Security Agency Analysis Report AR21-126A confirmed this use of rclone in FiveHands ransomware attacks.
-</md></sn>
+</md></sn><sn><h3 class="text-center .selectedEl">Rclone</h3></sn>
